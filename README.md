@@ -36,6 +36,8 @@ Run with Docker available. Draft output without baseline verification: `python f
 
 The public repository includes the generator; the separately delivered downloadable prototype ZIP contains a more extensive test suite, generated tasks and raw local smoke/mutation logs. Local checks on installed Click 8.1.8 passed for the five reference features and detected five mutations. The published generator is a compact variant, not identical to that tested ZIP. The selected Click commit has been identified, but the pinned checkout's complete suite and Harbor Docker nop/oracle runs have not been executed in this environment. Expected Harbor rewards are 0 and 1 respectively, not measured rewards. Feature novelty against current upstream needs review. The factory uses authored semantic blueprints, not autonomous LLM discovery. AI development assistance: ChatGPT; no API key needed at runtime.
 
-No current-project walkthrough video has been recorded. Do not treat unrelated previous projects as a demonstration of ForgeBench.
+## Previous project video reference
+
+The [YouTube video](https://www.youtube.com/watch?v=LAqIZti9J88) demonstrates **Rapid-Rugger**, a separate, earlier India Runs on Voice hackathon project. Its matching source code and setup instructions are available in the [original Rapid-Rugger repository](https://github.com/MDShish/Rapid-Rugger). This video is a previous-project reference, not validation or a walkthrough of ForgeBench. A ForgeBench-specific walkthrough has not yet been recorded.
 
 Upstream Click is BSD-3-Clause.
