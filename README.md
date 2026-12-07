@@ -40,4 +40,30 @@ The public repository includes the generator; the separately delivered downloada
 
 The [YouTube video](https://www.youtube.com/watch?v=LAqIZti9J88) demonstrates **Rapid-Rugger**, a separate, earlier India Runs on Voice hackathon project. Its matching source code and setup instructions are available in the [original Rapid-Rugger repository](https://github.com/MDShish/Rapid-Rugger). This video is a previous-project reference, not validation or a walkthrough of ForgeBench. A ForgeBench-specific walkthrough has not yet been recorded.
 
+**Live RapidRugger storefront** · [rapidrugger.me](https://rapidrugger.me/)
+
+RapidRugger is a mobile-first storefront for carpets, runners, and doormats. Shoppers can explore the catalog, preview rugs in an interactive 3D Rug Room, and check delivery eligibility in Bengaluru.
+
+<details>
+<summary>RapidRugger web architecture</summary>
+
+```mermaid
+flowchart TD
+  C["Customer browser"] -->|HTTPS| W["Cloudflare Worker"]
+  C --> S["Catalog-aware shopper"]
+  S -->|Product lookup| W
+  W -->|Catalog and order requests| A["Google Apps Script"]
+  W -->|Express-order records| D["Cloudflare D1"]
+```
+
+| Layer | Responsibility |
+| --- | --- |
+| Storefront | Product discovery and filtering, shopping bag, and order request forms. The Rug Room lets shoppers preview rugs in a customizable space. |
+| Shopping assistant | Uses catalog attributes and availability to answer text and voice queries and suggest products. |
+| Edge application | Serves the storefront at the custom domain and routes storefront requests to the store service. |
+| Store service and admin | Handles catalog, inventory, and order workflows. The admin workspace gives authorized staff a place to update stock and review requests. |
+| Express delivery | Checks Bengaluru delivery eligibility. For Rugs in Minutes, checkout checks the address, revalidates stock and the order total, and saves express-order details in D1. |
+
+</details>
+
 Upstream Click is BSD-3-Clause.
